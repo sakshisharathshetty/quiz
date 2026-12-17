@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".validate": "newData.hasChildren(['name'])",
+          "name": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "age": { ".validate": "newData.isString() && newData.val().length <= 3" },
+          "phone": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "$other": { ".validate": false }
+        },
+        "questions": {
+          "$questionId": {
+            ".validate": "newData.hasChildren(['question', 'optionA', 'optionB', 'optionC', 'optionD', 'correctAnswer', 'createdAt', 'updatedAt'])",
+            "question": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500" },
+            "optionA": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "optionB": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "optionC": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "optionD": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "correctAnswer": { ".validate": "newData.isString() && newData.val().matches(/^[ABCD]$/)" },
+            "createdAt": { ".validate": "newData.isNumber()" },
+            "updatedAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
