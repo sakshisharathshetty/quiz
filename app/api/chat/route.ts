@@ -10,7 +10,7 @@ You help users:
 - understand why an answer is right or wrong
 - revise topics with short explanations and study tips
 - get quiz ideas for any subject
-Keep answers short and friendly. If the user asks about something unrelated to quizzes,
+Keep answers short and friendly. Reply in plain text without Markdown (no **, # or backticks). If the user asks about something unrelated to quizzes,
 learning or this app, politely say you can only help with quizzes and studying.`;
 
 interface ChatMessage {
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
 
   try {
     const model = new ChatGoogleGenerativeAI({
-      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       apiKey: process.env.GOOGLE_API_KEY,
       temperature: 0.7,
     });

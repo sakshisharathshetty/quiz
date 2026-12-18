@@ -60,7 +60,7 @@ database.rules.json   Realtime Database security rules
 |---|---|
 | `NEXT_PUBLIC_FIREBASE_API_KEY` … `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase console → Project settings → Your apps → Web app config |
 | `GOOGLE_API_KEY` | [Google AI Studio](https://aistudio.google.com/app/apikey) (server only, never commit it) |
-| `GEMINI_MODEL` | Optional, defaults to `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Optional, defaults to `gemini-3.5-flash-lite` |
 
 `.env.local` is ignored by git. Only `.env.example` (with empty values) is committed.
 
