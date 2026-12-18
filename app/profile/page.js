@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState, FormEvent } from "react";
+import { useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import { Profile, getProfile, saveProfile, deleteProfile } from "@/lib/db";
+import { getProfile, saveProfile, deleteProfile } from "@/lib/db";
 
-const emptyProfile: Profile = { name: "", age: "", phone: "" };
+const emptyProfile = { name: "", age: "", phone: "" };
 
 export default function ProfilePage() {
   return (
@@ -17,9 +17,9 @@ export default function ProfilePage() {
 
 function ProfileForm() {
   const { user } = useAuth();
-  const uid = user!.uid;
+  const uid = user.uid;
 
-  const [profile, setProfile] = useState<Profile>(emptyProfile);
+  const [profile, setProfile] = useState(emptyProfile);
   const [exists, setExists] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -39,7 +39,7 @@ function ProfileForm() {
       .finally(() => setLoading(false));
   }, [uid, user]);
 
-  async function handleSave(e: FormEvent) {
+  async function handleSave(e) {
     e.preventDefault();
     setError("");
     setMessage("");

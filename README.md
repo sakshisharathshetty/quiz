@@ -1,37 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Think More - Quiz App
 
-## Getting Started
+A quiz app made with Next.js and Firebase for Tech Sprint 2.0.
 
-First, run the development server:
+Users can sign up, make their own quiz questions, play them, practice with questions from the Open Trivia API and ask an AI chatbot for help.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Team: Sakshi Shetty, Saniha
+
+Live link: (add here)
+
+## Features
+
+- Login and signup with email/password and Google (Firebase Auth)
+- Add, edit and delete your own questions (Firebase Realtime Database)
+- Play a quiz with your saved questions
+- Practice page using the Open Trivia DB API
+- AI chatbot using Gemini and LangChain
+- Profile page
+
+## Tech used
+
+Next.js, JavaScript, Tailwind CSS, Firebase, Gemini API, LangChain
+
+## How to run
+
+1. Clone the repo
+
+```
+git clone https://github.com/sakshisharathshetty/quiz.git
+cd quiz
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Make a `.env.local` file (copy from `.env.example`) and add your Firebase config and Gemini API key
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+3. Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000
 
-To learn more about Next.js, take a look at the following resources:
+## Firebase setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Enable Email/Password and Google in Authentication
+- Copy the rules from `database.rules.json` into Realtime Database rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documents
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# quiz
+- Product Assumptions: (add link)
+- Design System: (add link)
+- Wireframe: (add link)
