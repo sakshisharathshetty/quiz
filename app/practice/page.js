@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import { createQuestion, Choice } from "@/lib/db";
+import { createQuestion } from "@/lib/db";
 
 // Open Trivia DB: free public REST API, no key needed.
 // Docs: https://opentdb.com/api_config.php
@@ -17,26 +17,14 @@ const CATEGORIES = [
   { id: 21, name: "Sports" },
 ];
 
-const LETTERS: Choice[] = ["A", "B", "C", "D"];
-
-interface TriviaApiQuestion {
-  question: string;
-  correct_answer: string;
-  incorrect_answers: string[];
-}
-
-interface TriviaQuestion {
-  question: string;
-  options: string[];
-  correct: string;
-}
+const LETTERS = ["A", "B", "C", "D"];
 
 // The API returns text like "Who&#039;s" -> decode to "Who's"
-function decodeHtml(text: string) {
+function decodeHtml(text) {
   return new DOMParser().parseFromString(text, "text/html").body.textContent || "";
 }
 
-function shuffle<T>(items: T[]): T[] {
+function shuffle(items) {
   return [...items].sort(() => Math.random() - 0.5);
 }
 
@@ -51,9 +39,9 @@ export default function PracticePage() {
 function Practice() {
   const { user } = useAuth();
   const [category, setCategory] = useState(18);
-  const [questions, setQuestions] = useState<TriviaQuestion[]>([]);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [saved, setSaved] = useState<Record<number, boolean>>({});
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [saved, setSaved] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -73,7 +61,7 @@ function Practice() {
       if (data.response_code === 5) throw new Error("Too many requests. Wait a few seconds and retry.");
       if (data.response_code !== 0 && data.response_code !== 1) throw new Error("The trivia API returned an error.");
 
-      const list: TriviaQuestion[] = (data.results as TriviaApiQuestion[]).map((q) => {
+      const list = data.results.map((q) => {
         const correct = decodeHtml(q.correct_answer);
         return {
           question: decodeHtml(q.question),
@@ -96,11 +84,11 @@ function Practice() {
   }, [category]);
 
   // Save an API question into the user's own questions in Firebase
-  async function saveToMyQuestions(index: number) {
+  async function saveToMyQuestions(index) {
     const q = questions[index];
     const correctIndex = q.options.indexOf(q.correct);
     try {
-      await createQuestion(user!.uid, {
+      await createQuestion(user.uid, {
         question: q.question,
         optionA: q.options[0],
         optionB: q.options[1],

@@ -1,8 +1,7 @@
 "use client";
 
-import { ReactNode } from "react";
 import { AuthProvider } from "@/context/AuthContext";
 
-export default function Providers({ children }: { children: ReactNode }) {
+export default function Providers({ children }) {
   return <AuthProvider>{children}</AuthProvider>;
 }

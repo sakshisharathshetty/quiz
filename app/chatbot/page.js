@@ -1,12 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
-
-interface ChatMessage {
-  role: "user" | "bot";
-  text: string;
-}
 
 const SUGGESTIONS = [
   "Give me 3 quiz questions about React hooks",
@@ -23,24 +18,24 @@ export default function ChatbotPage() {
 }
 
 function Chatbot() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
+  const [messages, setMessages] = useState([
     { role: "bot", text: "Hi! I'm your quiz assistant. Ask me to make questions, explain answers or give study tips." },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef(null);
 
   // Auto-scroll to the newest message
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
-  async function send(text: string) {
+  async function send(text) {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
 
-    const newHistory: ChatMessage[] = [...messages, { role: "user", text: trimmed }];
+    const newHistory = [...messages, { role: "user", text: trimmed }];
     setMessages(newHistory);
     setInput("");
     setError("");
@@ -63,7 +58,7 @@ function Chatbot() {
     }
   }
 
-  function handleSubmit(e: FormEvent) {
+  function handleSubmit(e) {
     e.preventDefault();
     send(input);
   }

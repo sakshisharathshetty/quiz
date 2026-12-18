@@ -1,19 +1,11 @@
 "use client";
 
-import { useEffect, useState, FormEvent } from "react";
+import { useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import {
-  Choice,
-  Question,
-  QuestionInput,
-  createQuestion,
-  getQuestions,
-  updateQuestion,
-  deleteQuestion,
-} from "@/lib/db";
+import { createQuestion, getQuestions, updateQuestion, deleteQuestion } from "@/lib/db";
 
-const emptyForm: QuestionInput = {
+const emptyForm = {
   question: "",
   optionA: "",
   optionB: "",
@@ -22,7 +14,7 @@ const emptyForm: QuestionInput = {
   correctAnswer: "A",
 };
 
-const choices: Choice[] = ["A", "B", "C", "D"];
+const choices = ["A", "B", "C", "D"];
 
 export default function QuizCreatorPage() {
   return (
@@ -34,11 +26,11 @@ export default function QuizCreatorPage() {
 
 function QuizCreator() {
   const { user } = useAuth();
-  const uid = user!.uid;
+  const uid = user.uid;
 
-  const [form, setForm] = useState<QuestionInput>(emptyForm);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [form, setForm] = useState(emptyForm);
+  const [editingId, setEditingId] = useState(null);
+  const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -63,7 +55,7 @@ function QuizCreator() {
   }, [uid]);
 
   // CREATE or UPDATE
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setSaving(true);
     setError("");
@@ -86,7 +78,7 @@ function QuizCreator() {
     }
   }
 
-  function startEdit(q: Question) {
+  function startEdit(q) {
     const { id, createdAt, updatedAt, ...input } = q;
     setForm(input);
     setEditingId(id);
@@ -100,7 +92,7 @@ function QuizCreator() {
   }
 
   // DELETE
-  async function handleDelete(id: string) {
+  async function handleDelete(id) {
     if (!confirm("Delete this question?")) return;
     setError("");
     try {
@@ -126,7 +118,7 @@ function QuizCreator() {
           onChange={(e) => setForm({ ...form, question: e.target.value })} />
 
         {choices.map((c) => {
-          const key = `option${c}` as keyof QuestionInput;
+          const key = `option${c}`;
           return (
             <input key={c} className={input} placeholder={`Option ${c}`} required
               value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
@@ -136,7 +128,7 @@ function QuizCreator() {
         <label className="text-sm text-gray-600">
           Correct answer
           <select className={`${input} ml-2`} value={form.correctAnswer}
-            onChange={(e) => setForm({ ...form, correctAnswer: e.target.value as Choice })}>
+            onChange={(e) => setForm({ ...form, correctAnswer: e.target.value })}>
             {choices.map((c) => <option key={c} value={c}>Option {c}</option>)}
           </select>
         </label>
@@ -169,7 +161,7 @@ function QuizCreator() {
             <p className="font-semibold">{q.question}</p>
             {choices.map((c) => (
               <p key={c} className={q.correctAnswer === c ? "font-medium text-green-600" : ""}>
-                {c}. {q[`option${c}` as keyof QuestionInput]}
+                {c}. {q[`option${c}`]}
               </p>
             ))}
             <div className="mt-3 flex gap-2 text-sm">

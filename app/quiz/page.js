@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
-import { Choice, Question, QuestionInput, getQuestions } from "@/lib/db";
+import { getQuestions } from "@/lib/db";
 
-const choices: Choice[] = ["A", "B", "C", "D"];
+const choices = ["A", "B", "C", "D"];
 
 export default function QuizPage() {
   return (
@@ -19,13 +19,13 @@ export default function QuizPage() {
 // Plays the questions the logged-in user saved in the database.
 function Quiz() {
   const { user } = useAuth();
-  const [questions, setQuestions] = useState<Question[]>([]);
-  const [answers, setAnswers] = useState<Record<string, Choice>>({});
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getQuestions(user!.uid)
+    getQuestions(user.uid)
       .then(setQuestions)
       .catch(() => setError("Could not load your questions."))
       .finally(() => setLoading(false));
@@ -72,7 +72,7 @@ function Quiz() {
                   <button key={c} disabled={!!picked}
                     onClick={() => setAnswers({ ...answers, [q.id]: c })}
                     className={`rounded border p-2 text-left ${style}`}>
-                    {c}. {q[`option${c}` as keyof QuestionInput]}
+                    {c}. {q[`option${c}`]}
                   </button>
                 );
               })}

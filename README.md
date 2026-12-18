@@ -19,7 +19,7 @@ Live link: (add here)
 
 ## Tech used
 
-Next.js, TypeScript, Tailwind CSS, Firebase, Gemini API, LangChain
+Next.js, JavaScript, Tailwind CSS, Firebase, Gemini API, LangChain
 
 ## How to run
 

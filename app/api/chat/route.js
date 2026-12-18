@@ -13,17 +13,12 @@ You help users:
 Keep answers short and friendly. Reply in plain text without Markdown (no **, # or backticks). If the user asks about something unrelated to quizzes,
 learning or this app, politely say you can only help with quizzes and studying.`;
 
-interface ChatMessage {
-  role: "user" | "bot";
-  text: string;
-}
-
-export async function POST(request: Request) {
+export async function POST(request) {
   if (!process.env.GOOGLE_API_KEY) {
     return NextResponse.json({ error: "Server is missing GOOGLE_API_KEY." }, { status: 500 });
   }
 
-  let messages: ChatMessage[];
+  let messages;
   try {
     const body = await request.json();
     messages = body.messages;
