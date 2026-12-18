@@ -45,9 +45,3 @@ Open http://localhost:3000
 
 - Enable Email/Password and Google in Authentication
 - Copy the rules from `database.rules.json` into Realtime Database rules
-
-## Documents
-
-- Product Assumptions: (add link)
-- Design System: (add link)
-- Wireframe: (add link)
