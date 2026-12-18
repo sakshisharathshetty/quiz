@@ -6,7 +6,7 @@ Users can sign up, make their own quiz questions, play them, practice with quest
 
 Team: Sakshi Shetty, Saniha
 
-Live link: (add here)
+Live link: https://quiz-theta-sepia.vercel.app
 
 ## Features
 
