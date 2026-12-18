@@ -1,37 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Think More
 
-## Getting Started
+Think More is a quiz app where you write your own multiple-choice questions, keep them in one place, practice with questions from a public trivia API, and get help from an AI study assistant.
 
-First, run the development server:
+**Live demo:** https://YOUR-APP.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Team:** Sakshi Shetty · Saniha
+
+## Features
+
+- **Authentication:** email/password and Google Sign-In with Firebase Auth, protected pages and logout. The logged-in user is shared through React Context.
+- **My Questions (CRUD):** create, view, edit and delete your own quiz questions, stored per user in Firebase Realtime Database.
+- **Play Quiz:** take a quiz made from your saved questions, with a live score.
+- **Practice:** load 10 questions from the [Open Trivia DB](https://opentdb.com/) API by category, with loading, error and empty states. You can save any question to My Questions.
+- **AI Assistant:** a chatbot built with Google Gemini and LangChain that writes quiz questions, explains answers and gives study tips.
+- **Profile:** save, update or delete your name, age and phone.
+
+## Tech stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · Firebase Authentication · Firebase Realtime Database · Google Gemini · LangChain · Vercel
+
+## Project structure
+
+```
+app/
+  api/chat/route.ts   Gemini + LangChain chatbot API route
+  chatbot/            AI Assistant chat page
+  practice/           Open Trivia DB page
+  quiz-creator/       My Questions (CRUD)
+  quiz/               Play your saved questions
+  profile/            Profile (CRUD)
+  login/, signup/     Auth pages
+components/           Navbar, AuthForm, ProtectedRoute
+context/AuthContext.tsx
+lib/                  firebase.ts, auth.ts, db.ts
+database.rules.json   Realtime Database security rules
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Clone the repo and install dependencies:
+   ```bash
+   git clone https://github.com/sakshisharathshetty/quiz.git
+   cd quiz
+   npm install
+   ```
+2. Copy the example env file and fill in your values:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Run the app:
+   ```bash
+   npm run dev
+   ```
+   Open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable | Where to find it |
+|---|---|
+| `NEXT_PUBLIC_FIREBASE_API_KEY` … `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase console → Project settings → Your apps → Web app config |
+| `GOOGLE_API_KEY` | [Google AI Studio](https://aistudio.google.com/app/apikey) (server only, never commit it) |
+| `GEMINI_MODEL` | Optional, defaults to `gemini-2.5-flash` |
 
-To learn more about Next.js, take a look at the following resources:
+`.env.local` is ignored by git. Only `.env.example` (with empty values) is committed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Firebase setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Authentication → Sign-in method:** enable **Email/Password** and **Google**.
+2. **Realtime Database → Rules:** paste the contents of `database.rules.json` and publish. Each user can only read and write their own data under `users/{uid}`.
+3. **Authentication → Settings → Authorized domains:** add your Vercel domain.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app is deployed on Vercel. Import the GitHub repo, add the same environment variables in **Project Settings → Environment Variables**, and deploy.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# quiz
+## Project documents
+
+- Product Assumptions: _link_
+- Design System: _link_
+- Wireframe (Figma): _link_
