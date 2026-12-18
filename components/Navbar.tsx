@@ -25,6 +25,7 @@ export default function Navbar() {
             <Link href="/quiz-creator" className="hover:text-indigo-600">My Questions</Link>
             <Link href="/quiz" className="hover:text-indigo-600">Play Quiz</Link>
             <Link href="/practice" className="hover:text-indigo-600">Practice</Link>
+            <Link href="/chatbot" className="hover:text-indigo-600">AI Assistant</Link>
             <Link href="/profile" className="hover:text-indigo-600">Profile</Link>
             <span className="hidden text-gray-500 sm:inline">
               {user.displayName || user.email}
